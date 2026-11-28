@@ -1,0 +1,9 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="body">
+  <h2>Отзыв опубликован</h2>
+  <p>Рейтинг объекта и статистика обновлены.</p>
+  <p>Отзыв удален из очереди модерации.</p>
+</div>
+<div class="actions"><a class="btn" href="{% url 'moderation' %}">К очереди</a></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="body">
+  <p class="row"><b>Объект: {{ objectName }}</b><b>Оценка: {{ review.rating }} из 5</b></p>
+  <p>Текст: {{ review.text }}</p>
+  <p>Статус: {{ review.status }}</p>
+  {% if reason %}<p>Причина отклонения: {{ reason }}</p>{% endif %}
+  <p class="note">Для других отзывов показывается их текущий статус.</p>
+</div>
+<div class="actions"><a class="btn" href="{% url 'my_reviews' %}">К списку</a></div>
+{% endblock %}

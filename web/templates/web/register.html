@@ -1,0 +1,20 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="post" class="page" autocomplete="off">{% csrf_token %}
+  <div>
+    <label for="name">Имя</label>
+    <input type="text" id="name" name="name" value="{{ form.name }}" placeholder="Иван">
+    <label for="email">Email</label>
+    <input type="text" id="email" name="email" value="{{ form.email }}" placeholder="ivan@example.com">
+    <label for="password">Пароль</label>
+    <input type="password" id="password" name="password" placeholder="••••••••">
+    <label for="password2">Подтверждение пароля</label>
+    <input type="password" id="password2" name="password2" placeholder="••••••••">
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Зарегистрироваться</button>
+    <a class="btn" href="{% url 'login' %}">Назад</a>
+  </div>
+</form>
+{% endblock %}

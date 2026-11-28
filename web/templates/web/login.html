@@ -1,0 +1,17 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="post" class="page" autocomplete="off">{% csrf_token %}
+  <div>
+    <label for="email">Email</label>
+    <input type="text" id="email" name="email" value="{{ email }}" placeholder="ivan@example.com">
+    <label for="password">Пароль</label>
+    <input type="password" id="password" name="password" placeholder="••••••••">
+    <p class="hint{% if error %} error{% endif %}">При неверных данных: «Неверный email или пароль».</p>
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Войти</button>
+    <a class="btn" href="{% url 'register' %}">Регистрация</a>
+    <a class="btn" href="{% url 'password_recovery' %}">Забыли пароль?</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="get" action="{% url 'my_review_open' %}" class="page">
+  <div>
+    <table class="grid">
+      <tr><th>Объект</th><th>Оценка</th><th>Статус</th></tr>
+      {% for r in rows %}
+      <tr class="row-item" onclick="this.querySelector('input').checked = true">
+        <td><input type="radio" name="id" value="{{ r.id }}"{% if forloop.first %} checked{% endif %}>{{ r.objectName }}</td>
+        <td>{{ r.rating }}</td><td>{{ r.status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if not rows %}<p class="note">Вы еще не оставляли отзывов.</p>{% endif %}
+    <p class="note body">«Открыть» показывает выбранный отзыв и причину отклонения.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Открыть</button>
+    <a class="btn" href="{% url 'review_new' %}">Оставить отзыв</a>
+    <a class="btn" href="{% url 'main' %}">Назад</a>
+  </div>
+</form>
+{% endblock %}

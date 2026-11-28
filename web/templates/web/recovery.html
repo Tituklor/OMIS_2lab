@@ -1,0 +1,15 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="post" class="page" autocomplete="off">{% csrf_token %}
+  <div>
+    <p>Введите email, указанный при регистрации.</p>
+    <label for="email">Email</label>
+    <input type="text" id="email" name="email" value="{{ email }}" placeholder="ivan@example.com">
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Отправить ссылку</button>
+    <a class="btn" href="{% url 'login' %}">Назад</a>
+  </div>
+</form>
+{% endblock %}

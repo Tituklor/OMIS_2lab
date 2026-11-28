@@ -1,0 +1,9 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div>
+  <p>Если учетная запись существует, на email отправлена ссылка.</p>
+  <p>Для смены пароля перейдите по ссылке из письма.</p>
+  <p><b>После смены пароля войдите в систему.</b></p>
+</div>
+<div class="actions"><a class="btn" href="{% url 'login' %}">Ко входу</a></div>
+{% endblock %}

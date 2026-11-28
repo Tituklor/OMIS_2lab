@@ -1,0 +1,17 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="post" class="page">{% csrf_token %}
+  <div class="body">
+    <p class="row"><b>{{ objectName }}</b><b>Автор: {{ authorName }}</b><b>Оценка: {{ review.rating }} из 5</b></p>
+    <p>{{ review.text }}</p>
+    <label for="reason">Причина отклонения</label>
+    <textarea id="reason" name="reason">{{ reason }}</textarea>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit" name="action" value="approve">Одобрить</button>
+    <button class="btn" type="submit" name="action" value="reject">Отклонить</button>
+    <a class="btn" href="{% url 'moderation' %}">Назад</a>
+  </div>
+</form>
+{% endblock %}

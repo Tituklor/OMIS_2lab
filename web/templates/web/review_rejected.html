@@ -1,0 +1,10 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="body">
+  <h2>Отзыв отклонен</h2>
+  <p>Причина: {{ reason }}</p>
+  <p>Автору отправлено уведомление с причиной отклонения.</p>
+  <p>Отзыв удален из очереди модерации.</p>
+</div>
+<div class="actions"><a class="btn" href="{% url 'moderation' %}">К очереди</a></div>
+{% endblock %}

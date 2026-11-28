@@ -1,0 +1,23 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="get" action="{% url 'moderation_open' %}" class="page">
+  <div class="body">
+    <h2>Отзывы на модерации: {{ count }}</h2>
+    <table class="grid" style="margin-left: 0">
+      <tr><th>№</th><th>Объект</th><th>Оценка</th><th>Текст</th></tr>
+      {% for r in rows %}
+      <tr class="row-item" onclick="this.querySelector('input').checked = true">
+        <td><input type="radio" name="id" value="{{ r.id }}"{% if forloop.first %} checked{% endif %}>{{ r.number }}</td>
+        <td>{{ r.objectName }}</td><td>{{ r.rating }}</td><td>{{ r.text }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if not rows %}<p class="note">Очередь пуста.</p>{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Открыть отзыв</button>
+    <a class="btn" href="{% url 'main' %}">На главную</a>
+  </div>
+</form>
+{% endblock %}

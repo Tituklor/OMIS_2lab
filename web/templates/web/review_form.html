@@ -1,0 +1,21 @@
+{% extends "web/base.html" %}
+{% block body %}
+<form method="post" class="page">{% csrf_token %}
+  <div class="body plain">
+    <label for="objectId">Объект оценки</label>
+    <select id="objectId" name="objectId">
+      {% for o in options %}<option value="{{ o.id }}"{% if o.selected %} selected{% endif %}>{{ o.name }}</option>{% endfor %}
+    </select>
+    <p>Оценка:
+      {% for n in "12345" %}<label class="rate"><input type="radio" name="rating" value="{{ n }}"{% if rating == n %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}
+    </p>
+    <label for="text">Текст отзыва</label>
+    <textarea id="text" name="text">{{ text }}</textarea>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Отправить</button>
+    <a class="btn" href="{% url 'main' %}">Отмена</a>
+  </div>
+</form>
+{% endblock %}

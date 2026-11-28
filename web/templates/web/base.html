@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{{ title }} — Платформа учета и анализа клиентского опыта и отзывов</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 12px; background: #f4f4f4; font: 13px Arial, Helvetica, sans-serif; color: #111; }
+  .window { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #888; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .titlebar { background: #e8e8e8; border-bottom: 1px solid #888; padding: 10px 14px; font-weight: bold; font-size: 14px; }
+  .content { display: flex; flex-direction: column; min-height: 440px; padding: 14px 22px 26px; }
+  h1 { margin: 6px 0 8px; font-size: 20px; }
+  h2 { margin: 18px 0 8px; font-size: 16px; }
+  .user { font-size: 11px; margin-bottom: 4px; }
+  nav { display: flex; align-items: baseline; gap: 22px; font-size: 11px; margin-bottom: 8px; }
+  nav a, nav button { color: #111; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  nav a:hover, nav button:hover { text-decoration: underline; }
+  nav form { margin: 0; }
+  .body { margin: 6px 0 0 18px; }
+  .plain { margin-left: 0; }
+  p { margin: 12px 0; line-height: 1.4; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: baseline; }
+  .row .name { display: inline-block; width: 170px; }
+  .bar { display: inline-block; height: 14px; background: #000; vertical-align: middle; }
+  .note, .hint { font-size: 12px; }
+  .error { color: #b00020; font-weight: bold; }
+  label { display: block; margin: 12px 0 4px; }
+  input[type=text], input[type=password], select, textarea { width: 100%; padding: 6px 8px; border: 1px solid #888; border-radius: 3px; font: 13px Arial, sans-serif; background: #fff; }
+  textarea { height: 78px; resize: vertical; }
+  form.page { display: flex; flex-direction: column; flex: 1; }
+  .actions { margin-top: auto; padding-top: 26px; }
+  .btn { display: inline-block; padding: 6px 12px; margin-right: 8px; border: 1px solid #888; border-radius: 2px; background: #eee; color: #111; font: bold 12px Arial, sans-serif; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #ddd; }
+  table.grid { border-collapse: collapse; margin: 4px 0 8px 14px; }
+  table.grid th { text-align: left; padding: 8px 40px 8px 0; font-size: 13px; }
+  table.grid td { padding: 7px 40px 7px 0; }
+  table.grid tr.row-item { cursor: pointer; }
+  table.grid tr.row-item input { position: absolute; opacity: 0; pointer-events: none; }
+  table.grid tr.row-item:has(input:checked) td { background: #dde8f7; }
+  .rate { display: inline; margin: 0 4px 0 6px; cursor: pointer; }
+  .rate input { display: none; }
+  .rate input:checked + span::before { content: "["; }
+  .rate input:checked + span::after { content: "]"; }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">Платформа учета и анализа клиентского опыта и отзывов</div>
+  <div class="content">
+    <h1>{{ title }}</h1>
+    {% if roleLabel %}
+    <div class="user">Пользователь: {{ roleLabel }}</div>
+    <nav>
+      <a href="{% url 'main' %}">Главная</a>
+      <a href="{% url 'my_reviews' %}">Мои отзывы</a>
+      <a href="{% url 'review_new' %}">Оставить отзыв</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Выход</button></form>
+      {% if isModerator %}<a href="{% url 'moderation' %}">Панель модератора</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% block body %}{% endblock %}
+  </div>
+</div>
+</body>
+</html>

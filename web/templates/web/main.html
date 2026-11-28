@@ -1,0 +1,15 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="body">
+  <h2>Общая статистика</h2>
+  <p class="row"><span>Всего отзывов: {{ stats.total }}</span><span>Средний рейтинг: {{ stats.avg }}</span><span>На модерации: {{ stats.pending }}</span></p>
+  <h2>Рейтинг объектов</h2>
+  {% for o in ratings %}
+  <p class="row"><span class="name">{{ o.name }}</span><span>{{ o.rating }}</span></p>
+  {% empty %}
+  <p class="note">Опубликованных отзывов пока нет.</p>
+  {% endfor %}
+  <p class="note">Для модератора дополнительно доступна «Панель модератора».</p>
+</div>
+<div class="actions"><a class="btn" href="{% url 'report' %}">Построить отчет</a></div>
+{% endblock %}

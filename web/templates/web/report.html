@@ -1,0 +1,12 @@
+{% extends "web/base.html" %}
+{% block body %}
+<div class="body">
+  <p class="row"><b>Период: Все время</b><b>Объекты: Все</b></p>
+  <p class="row"><span>Всего отзывов: {{ stats.total }}</span><span>Средняя оценка: {{ stats.avg }}</span></p>
+  <p class="row"><span>Положительных: {{ stats.positive }}</span><span>Нейтральных: {{ stats.neutral }}</span><span>Отрицательных: {{ stats.negative }}</span></p>
+  {% for o in ratings %}
+  <p class="row"><span class="name">{{ o.name }}</span><span>{{ o.rating }}</span><span class="bar" style="width: {{ o.barWidth }}px"></span></p>
+  {% endfor %}
+</div>
+<div class="actions"><a class="btn" href="{% url 'main' %}">Назад</a></div>
+{% endblock %}
